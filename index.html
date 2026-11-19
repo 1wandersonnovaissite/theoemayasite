@@ -777,6 +777,30 @@ body.category-drawer-open{overflow:hidden}
 }
 </style>
 
+
+<style id="christmas-campaign-styles">
+/* Campanha sazonal isolada: só produz efeito com a classe christmas-campaign */
+body.christmas-campaign{background:linear-gradient(180deg,#fffaf2 0%,#fff 42%,#f7fbf6 100%)}
+body.christmas-campaign header{background:rgba(16,75,48,.97);border-bottom:2px solid #c9a64b;box-shadow:0 4px 18px rgba(20,65,42,.16)}
+body.christmas-campaign .brand-name,body.christmas-campaign .brand-sub{color:#fff}
+body.christmas-campaign header:after{content:"✦  ❄  ✧  🎄  ✧  ❄  ✦";display:block;text-align:center;padding:3px 8px 6px;color:#e8cf83;font-size:12px;letter-spacing:5px}
+body.christmas-campaign .hero-box{background:linear-gradient(115deg,#145c3c,#0e422c);border:1px solid #c9a64b;box-shadow:0 8px 20px rgba(15,75,48,.16)}
+body.christmas-campaign .hero-copy{color:#fff;text-shadow:none}
+body.christmas-campaign .category-title:before{background:#b5222b}
+body.christmas-campaign .category-pill,body.christmas-campaign .product{border-color:#e4d7b5}
+body.christmas-campaign .price{color:#a51f2b}
+/* Todos os preços permanecem pretos, inclusive nos destaques e na visualização ampliada */
+body.christmas-campaign .price,body.christmas-campaign .lightbox-price{color:#000!important}
+body.christmas-campaign footer{background:#104b30!important;border-top:2px solid #c9a64b!important}
+.christmas-highlights{margin:4px 0 24px;padding:18px 14px 20px;border:1px solid #e1cc91;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#fff);box-shadow:0 5px 16px rgba(110,77,22,.08)}
+.christmas-highlights[hidden]{display:none!important}
+.christmas-highlights-heading{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#145c3c;font-size:clamp(19px,4vw,24px);font-weight:850}
+.christmas-highlights-heading:before{content:"";width:5px;height:25px;border-radius:5px;background:#b5222b}
+.christmas-highlights-note{font-size:12px;color:#786b4c;margin:-7px 0 14px}
+body.christmas-campaign .christmas-highlights .product{border-color:#d8c58e}
+@media(max-width:650px){body.christmas-campaign header:after{letter-spacing:3px}.christmas-highlights{padding:14px 10px 16px}}
+</style>
+
 </head>
 <body>
 
@@ -807,6 +831,11 @@ body.category-drawer-open{overflow:hidden}
         WhatsApp
       </a>
     </div>
+  </section>
+
+  <section class="christmas-highlights" id="christmasHighlights" aria-labelledby="christmasHighlightsTitle" hidden>
+    <h2 class="christmas-highlights-heading" id="christmasHighlightsTitle">🎄 Destaques de Natal</h2>
+    <div class="grid" id="christmasHighlightsGrid"></div>
   </section>
 
   <div class="category-drawer-backdrop" id="categoryBackdrop" aria-hidden="true"></div>
@@ -924,6 +953,16 @@ Dica: coloque as fotos na pasta images/produtos/
 
 const CONFIG = {
   whatsapp: "5537998134286",
+
+  // CAMPANHA DE NATAL — controle manual:
+  // active: true ativa o tema e os destaques; false mantém o visual original.
+  // Destaque produtos já cadastrados usando categoria + nome exato.
+  christmasCampaign: {
+    active: true,
+    // Busca automaticamente, em todas as categorias, nomes que contenham "Natal".
+    autoFindByName: true,
+    searchTerm: "natal"
+  },
 
   categories: [
     {
@@ -1253,6 +1292,13 @@ const CONFIG = {
         { name: "Colchão inflável solteiro", price: "R$260,00", image: "https://ik.imagekit.io/theoemayamultimarcas/file_00000000b1b8820e8181b9347d394999.png?updatedAt=1793977277387" },
         { name: "Guarda roupas 4 portas", price: "R$1800,00", image: "https://ik.imagekit.io/theoemayamultimarcas/file_0000000023f0820eace89f1a274e36a1.png?updatedAt=1793977276958" },
         { name: "Penteadeira princesa com Banqueta", price: "R$1300,00", image: "https://ik.imagekit.io/theoemayamultimarcas/file_000000008fd4820e800d0c5fb4985f35.png?updatedAt=1793977277357" },
+        { name: "Guirlanda de Natal 40cm", price: "R$95,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-26-13-569.jpg" },
+        { name: "Pisca Pisca de Natal 10 metros variados", price: "R$40,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-26-39-455.jpg" },
+        { name: "Kit de decorações de Árvore de Natal 40 peças", price: "R$90,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-27-12-300.jpg" },
+        { name: "Kit com 15 bolas para Árvore de Natal", price: "R$40,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-27-41-434.jpg" },
+        { name: "Kit com 100 Bolas de Árvore de Natal e Estrela do Topo", price: "R$290,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-28-07-585.jpg" },
+        { name: "Toalha de Mesa de Natal 4 cadeiras", price: "R$60,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-29-05-379.jpg" },
+        { name: "Toalha de Mesa de Natal 6 cadeiras", price: "R$80,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_14-28-37-332.jpg" },
       ]
     },
     {
@@ -1518,6 +1564,16 @@ const CONFIG = {
         { name: 'Kit capilar Nutrição Glow me 4 itens', price: 'R$250,00', image: 'https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-10-06_22-36-45-409.jpg?updatedAt=1792191647813' }
       ,
         { name: "Maleta de maquiagem infantil", price: "R$350,00", image: "https://ik.imagekit.io/theoemayamultimarcas/file_000000001d40820e8056c783c2cbb2da.png?updatedAt=1793977277495" },
+        { name: "Perfume feminino Brand Diana 80ml", price: "R$390,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-20-13-211.jpg" },
+        { name: "Perfume Árabe Masculino Club de Nuit 105ml", price: "R$390,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-18-30-324.jpg" },
+        { name: "Perfume Árabe Dalal Lattafa 100ml", price: "R$490,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-17-50-606.jpg" },
+        { name: "Perfume Árabe Atheeri Lattafa 100ml", price: "R$490,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-17-15-193.jpg" },
+        { name: "Perfume Árabe Emaan Lattafa 100ml", price: "R$490,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-16-40-637.jpg" },
+        { name: "Perfume Árabe Victória Lattafa 100ml", price: "R$490,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-16-00-630.jpg" },
+        { name: "Perfume Árabe Feminino Durratal 85ml", price: "R$390,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-15-20-381.jpg" },
+        { name: "Perfume Árabe Royal Amber 100ml", price: "R$490,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-14-27-369.jpg" },
+        { name: "Perfume Árabe Sabah Al Ward 100ml", price: "R$490,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-13-58-486.jpg" },
+        { name: "Perfumes importados Miniatura 50ml", price: "R$ 120,00", image: "https://ik.imagekit.io/theoemayamultimarcas/Picsart_26-11-19_13-13-31-942.jpg" },
       ]
     },
     {
@@ -1925,6 +1981,47 @@ function protectProductImages() {
   });
 }
 
+function getChristmasHighlights() {
+  const settings = CONFIG.christmasCampaign || {};
+  if (!settings.active) return [];
+  const term = normalizeText(settings.searchTerm || "natal");
+  if (settings.autoFindByName) {
+    return CONFIG.categories.flatMap(category =>
+      category.products
+        .filter(product => normalizeText(product.name).includes(term))
+        .map(product => ({ ...product, categoryId: category.id, categoryName: category.name }))
+    );
+  }
+  return Array.isArray(settings.highlights) ? settings.highlights.map(item => {
+    const category = CONFIG.categories.find(cat => cat.id === item.categoryId);
+    if (!category) return null;
+    const product = category.products.find(p => p.name === item.productName);
+    return product ? { ...product, categoryId: category.id, categoryName: category.name } : null;
+  }).filter(Boolean) : [];
+}
+
+function renderChristmasHighlights(searchTerm = "") {
+  const section = document.getElementById("christmasHighlights");
+  const grid = document.getElementById("christmasHighlightsGrid");
+  if (!section || !grid) return;
+  const active = !!(CONFIG.christmasCampaign && CONFIG.christmasCampaign.active);
+  document.body.classList.toggle("christmas-campaign", active);
+  const query = normalizeText(searchTerm);
+  const products = getChristmasHighlights().filter(product =>
+    !query || normalizeText(product.name).includes(query)
+  );
+  section.hidden = !active || products.length === 0;
+  grid.innerHTML = products.map(product => `
+    <article class="product">
+      <img class="product-img" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" data-price="${escapeHtml(product.price)}" loading="lazy">
+      <div class="product-info">
+        <div class="product-name">${escapeHtml(product.name)}</div>
+        <div class="price">${escapeHtml(product.price)}</div>
+      </div>
+    </article>
+  `).join("");
+}
+
 function render(searchTerm = "") {
   const nav = document.getElementById("categoryNav");
   const catalog = document.getElementById("catalog");
@@ -1971,6 +2068,7 @@ function render(searchTerm = "") {
     catalog.innerHTML = `<div class="empty-state">Nenhum produto encontrado para “${escapeHtml(searchTerm)}”.</div>`;
   }
 
+  renderChristmasHighlights(searchTerm);
   protectProductImages();
 
   const totalProducts = getProducts().length;
